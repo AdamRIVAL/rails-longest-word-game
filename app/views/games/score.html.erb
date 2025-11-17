@@ -1,0 +1,10 @@
+<div class="letters_list">
+  <% @letters.each do |l| %>
+    <p class="letter_square"><%= l %></p>
+  <% end %>
+</div>
+<h2><%= @message %></h2>
+
+<h2>Your score : <%= @score %></h2>
+
+<%= link_to "Play again", new_path, class: "btn", type: "button"%>

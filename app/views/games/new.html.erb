@@ -1,0 +1,15 @@
+<h1>New game</h1>
+<div class="letters_list">
+  <% @letters.each do |l| %>
+    <p class="letter_square"><%= l %></p>
+  <% end %>
+</div>
+<form action="score" method="POST" data-turbo="false">
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Your answer</label>
+    <input class="form-control" name="guess">
+    <input name="letters" type="hidden" value="<%= @letters.join() %>"/>
+  </div>
+  <button type="submit" class="btn">Ask</button>
+  <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+</form>
